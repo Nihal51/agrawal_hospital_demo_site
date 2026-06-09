@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Agrawal Hospital — Superspeciality & Trauma Centre, Raipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ━━━━━━━━━━━━━━━━  RESET & TOKENS  ━━━━━━━━━━━━━━━━ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b2d55;
+  --blue:#1560a8;
+  --blue-mid:#1a72c2;
+  --blue-light:#e6f0fb;
+  --blue-pale:#f0f6ff;
+  --teal:#00b4d8;
+  --teal-light:#e0f7fc;
+  --orange:#f97316;
+  --orange-dark:#ea6c0e;
+  --green:#10b981;
+  --red:#e53e3e;
+  --white:#fff;
+  --off-white:#f8fafc;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:#e2e8f0;
+  --card-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(11,45,85,.07);
+  --card-shadow-hover:0 8px 30px rgba(11,45,85,.14);
+  --radius:10px;
+  --radius-lg:16px;
+  --transition:.22s ease;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden;padding-bottom:64px}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ━━━━━━━━━━━━━━━━  UTIL BAR  ━━━━━━━━━━━━━━━━ */
+.util-bar{
+  background:var(--navy);color:rgba(255,255,255,.65);
+  font-size:.72rem;padding:.38rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;
+}
+.util-bar a{color:rgba(255,255,255,.65);transition:color var(--transition)}
+.util-bar a:hover{color:#fff}
+.util-left,.util-right{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.util-dot{width:3px;height:3px;background:rgba(255,255,255,.3);border-radius:50%}
+.emerg-pill{
+  background:var(--red);color:#fff;
+  padding:.2rem .8rem;border-radius:20px;
+  font-weight:700;font-size:.7rem;letter-spacing:.04em;
+  animation:pill-pulse 2.2s infinite;display:flex;align-items:center;gap:.35rem;
+}
+@keyframes pill-pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,62,62,.45)}60%{box-shadow:0 0 0 8px rgba(229,62,62,0)}}
+
+/* ━━━━━━━━━━━━━━━━  NAVBAR  ━━━━━━━━━━━━━━━━ */
+nav{
+  background:#fff;
+  padding:0 2rem;
+  display:flex;align-items:stretch;justify-content:space-between;
+  position:sticky;top:0;z-index:900;
+  box-shadow:0 1px 0 var(--border),0 2px 12px rgba(0,0,0,.05);
+  min-height:68px;
+}
+.nav-logo{display:flex;align-items:center;gap:.9rem;padding:.55rem 0;text-decoration:none}
+.logo-mark{
+  width:44px;height:44px;border-radius:9px;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--navy) 100%);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.logo-mark::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15) 0%,transparent 60%);
+}
+.logo-mark span{
+  font-family:'Poppins',sans-serif;font-size:1.15rem;font-weight:800;
+  color:#fff;letter-spacing:-.03em;position:relative;z-index:1;
+}
+.logo-text h1{font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);line-height:1.15}
+.logo-text p{font-size:.58rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:.05rem}
+.nav-menu{display:flex;align-items:stretch;gap:0}
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-item>a,.nav-item>button{
+  padding:.25rem 1rem;
+  font-size:.82rem;font-weight:500;color:var(--text);
+  display:flex;align-items:center;gap:.3rem;
+  background:none;border:none;cursor:pointer;white-space:nowrap;
+  border-bottom:2.5px solid transparent;
+  transition:color var(--transition),border-color var(--transition);
+  font-family:'Inter',sans-serif;
+}
+.nav-item:hover>a,.nav-item:hover>button,.nav-item.active>a{color:var(--blue);border-bottom-color:var(--blue)}
+.nav-item.has-drop:hover .mega-menu{display:flex}
+.mega-menu{
+  display:none;position:absolute;top:calc(100% + 1px);left:-1rem;
+  background:#fff;border:1px solid var(--border);border-top:3px solid var(--blue);
+  box-shadow:0 12px 40px rgba(0,0,0,.1);
+  z-index:999;padding:1.5rem;gap:1.5rem;
+  border-radius:0 0 var(--radius) var(--radius);min-width:600px;
+}
+.mega-col{min-width:150px}
+.mega-col h5{font-size:.65rem;font-weight:700;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.mega-col a{display:block;padding:.3rem .1rem;font-size:.79rem;color:var(--text);transition:color var(--transition)}
+.mega-col a:hover{color:var(--blue)}
+.nav-actions{display:flex;align-items:center;gap:.6rem;padding:.5rem 0 .5rem .8rem}
+.btn-primary{
+  background:var(--blue);color:#fff;
+  padding:.52rem 1.25rem;border-radius:6px;
+  font-size:.8rem;font-weight:600;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:.4rem;white-space:nowrap;
+  transition:background var(--transition),transform var(--transition);
+}
+.btn-primary:hover{background:var(--navy);transform:translateY(-1px)}
+.btn-outline{
+  border:1.5px solid var(--blue);color:var(--blue);
+  padding:.5rem 1rem;border-radius:6px;
+  font-size:.8rem;font-weight:600;
+  display:flex;align-items:center;gap:.4rem;white-space:nowrap;
+  transition:background var(--transition);
+}
+.btn-outline:hover{background:var(--blue-light)}
+
+/* ━━━━━━━━━━━━━━━━  HERO  ━━━━━━━━━━━━━━━━ */
+.hero{position:relative;height:540px;overflow:hidden;background:var(--navy)}
+.slides-track{display:flex;height:100%;will-change:transform;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.slide{min-width:100%;height:100%;position:relative;flex-shrink:0}
+.slide-bg{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  transition:transform 8s ease;
+}
+.slide.active .slide-bg{transform:scale(1.04)}
+.slide-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(8,22,46,.82) 0%,rgba(8,22,46,.45) 55%,rgba(8,22,46,.1) 100%);
+}
+.slide-content{
+  position:relative;z-index:3;height:100%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 7% 0 6%;max-width:680px;
+}
+.slide-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  margin-bottom:1.1rem;
+  font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);
+}
+.slide-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--teal)}
+.slide h2{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(2rem,4.2vw,3.1rem);
+  color:#fff;font-weight:800;line-height:1.12;
+  margin-bottom:1rem;letter-spacing:-.02em;
+}
+.slide h2 em{font-style:normal;color:var(--teal)}
+.slide p{color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.7;margin-bottom:1.8rem;max-width:460px}
+.slide-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.cta-main{
+  background:var(--orange);color:#fff;
+  padding:.72rem 1.8rem;border-radius:6px;
+  font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;gap:.45rem;
+  transition:background var(--transition),transform var(--transition);
+}
+.cta-main:hover{background:var(--orange-dark);transform:translateY(-2px)}
+.cta-ghost{
+  border:1.5px solid rgba(255,255,255,.5);color:#fff;
+  padding:.7rem 1.5rem;border-radius:6px;font-size:.85rem;font-weight:500;
+  display:flex;align-items:center;gap:.45rem;
+  transition:background var(--transition),border-color var(--transition);
+}
+.cta-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.8)}
+
+/* ECG Signature Element */
+.ecg-bar{
+  position:absolute;bottom:0;left:0;right:0;height:50px;z-index:4;
+  overflow:hidden;pointer-events:none;
+}
+.ecg-svg{width:200%;height:100%;animation:ecg-scroll 7s linear infinite}
+@keyframes ecg-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.hero-controls{
+  position:absolute;bottom:70px;right:5%;z-index:5;
+  display:flex;gap:.5rem;align-items:center;
+}
+.hero-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.35);cursor:pointer;
+  transition:background var(--transition),transform var(--transition);
+}
+.hero-dot.active{background:var(--teal);transform:scale(1.4)}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:40px;height:40px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background var(--transition);font-size:1rem;
+}
+.hero-arrow:hover{background:rgba(255,255,255,.25)}
+.hero-arrow.prev{left:1.5rem}
+.hero-arrow.next{right:1.5rem}
+
+/* ━━━━━━━━━━━━━━━━  QUICK LINKS  ━━━━━━━━━━━━━━━━ */
+.quick-bar{background:#fff;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.quick-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.quick-item{
+  display:flex;align-items:center;gap:.9rem;
+  padding:1.3rem 1.5rem;border-right:1px solid var(--border);
+  text-decoration:none;transition:background var(--transition);cursor:pointer;
+}
+.quick-item:last-child{border-right:none}
+.quick-item:hover{background:var(--blue-pale)}
+.qi-icon{
+  width:44px;height:44px;border-radius:9px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+  transition:transform var(--transition);
+}
+.quick-item:hover .qi-icon{transform:scale(1.1)}
+.qi-text strong{display:block;font-size:.84rem;font-weight:600;color:var(--navy);margin-bottom:.1rem}
+.qi-text span{font-size:.72rem;color:var(--muted)}
+
+/* ━━━━━━━━━━━━━━━━  SECTION COMMON  ━━━━━━━━━━━━━━━━ */
+.section{padding:5rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.eyebrow{
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue);display:flex;align-items:center;gap:.5rem;margin-bottom:.55rem;
+}
+.eyebrow::before{content:'';width:16px;height:2px;background:var(--blue)}
+.section-title{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(1.7rem,3vw,2.3rem);
+  color:var(--navy);font-weight:700;line-height:1.22;
+  margin-bottom:.7rem;
+}
+.section-sub{color:var(--muted);line-height:1.75;font-size:.9rem;max-width:520px}
+.sec-header-flex{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.btn-view-all{
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:var(--blue);font-weight:600;font-size:.8rem;
+  border:1.5px solid var(--blue);padding:.45rem 1.2rem;border-radius:5px;
+  transition:background var(--transition),color var(--transition);white-space:nowrap;
+}
+.btn-view-all:hover{background:var(--blue);color:#fff}
+
+/* ━━━━━━━━━━━━━━━━  ABOUT  ━━━━━━━━━━━━━━━━ */
+.about-section{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
+.about-media{position:relative}
+.about-main-img{
+  border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 8px 40px rgba(11,45,85,.12);
+}
+.about-main-img img{width:100%;height:400px;object-fit:cover}
+.about-floater{
+  position:absolute;bottom:-1.2rem;right:-1.5rem;
+  background:#fff;border-radius:var(--radius);
+  padding:1.1rem 1.4rem;
+  box-shadow:0 8px 32px rgba(0,0,0,.1);
+  min-width:140px;text-align:center;
+  border-top:3px solid var(--blue);
+}
+.floater-num{font-family:'Poppins',sans-serif;font-size:2.1rem;font-weight:800;color:var(--blue);line-height:1}
+.floater-label{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:.25rem}
+.about-strip{
+  position:absolute;top:1.2rem;left:-1rem;
+  background:var(--blue);color:#fff;
+  padding:.5rem 1rem;border-radius:6px;
+  font-size:.73rem;font-weight:600;letter-spacing:.03em;
+  box-shadow:0 4px 16px rgba(21,96,168,.35);
+  display:flex;align-items:center;gap:.4rem;
+}
+.about-content .eyebrow{margin-top:0}
+.about-body{color:var(--muted);line-height:1.8;font-size:.88rem;margin-bottom:1.4rem}
+.about-checklist{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.8rem}
+.check-row{
+  display:flex;align-items:flex-start;gap:.75rem;
+  padding:.7rem .9rem;border-radius:8px;background:var(--off-white);
+  border-left:3px solid var(--blue-light);
+  transition:border-color var(--transition),background var(--transition);
+}
+.check-row:hover{border-left-color:var(--blue);background:var(--blue-pale)}
+.check-icon{color:var(--blue);font-size:.95rem;margin-top:.05rem;flex-shrink:0}
+.check-text{font-size:.83rem;color:var(--text);line-height:1.5}
+.about-cta{
+  background:var(--blue);color:#fff;
+  padding:.75rem 2rem;border-radius:7px;
+  font-weight:600;font-size:.85rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:background var(--transition),transform var(--transition);
+}
+.about-cta:hover{background:var(--navy);transform:translateY(-1px)}
+
+/* ━━━━━━━━━━━━━━━━  CENTRES OF EXCELLENCE  ━━━━━━━━━━━━━━━━ */
+.coe-section{background:var(--off-white)}
+.coe-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:0}
+.coe-tab{
+  padding:.6rem 1.2rem;border-radius:6px 6px 0 0;
+  font-size:.8rem;font-weight:600;cursor:pointer;
+  background:none;border:none;color:var(--muted);
+  border-bottom:2.5px solid transparent;margin-bottom:-1px;
+  transition:color var(--transition),border-color var(--transition);
+  font-family:'Inter',sans-serif;
+}
+.coe-tab.active,.coe-tab:hover{color:var(--blue)}
+.coe-tab.active{border-bottom-color:var(--blue)}
+.coe-panel{display:none}
+.coe-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:1.1rem}
+.spec-card{
+  background:#fff;border-radius:var(--radius);padding:1.5rem 1.2rem;
+  border:1.5px solid var(--border);
+  box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),border-color var(--transition),transform var(--transition);
+  cursor:pointer;display:flex;flex-direction:column;gap:.6rem;
+}
+.spec-card:hover{box-shadow:var(--card-shadow-hover);border-color:var(--blue);transform:translateY(-3px)}
+.spec-icon-wrap{
+  width:50px;height:50px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  transition:transform var(--transition);
+}
+.spec-card:hover .spec-icon-wrap{transform:scale(1.08)}
+.spec-name{font-weight:700;font-size:.84rem;color:var(--navy);line-height:1.35}
+.spec-desc{font-size:.73rem;color:var(--muted);line-height:1.5}
+.spec-arrow{font-size:.72rem;color:var(--blue);font-weight:600;opacity:0;transition:opacity var(--transition)}
+.spec-card:hover .spec-arrow{opacity:1}
+
+/* ━━━━━━━━━━━━━━━━  STATS  ━━━━━━━━━━━━━━━━ */
+.stats-section{
+  background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);
+  padding:3.5rem 2rem;position:relative;overflow:hidden;
+}
+.stats-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.stats-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative;z-index:1}
+.stat-card{
+  text-align:center;padding:1.5rem 1rem;
+  border-right:1px solid rgba(255,255,255,.12);
+}
+.stat-card:last-child{border-right:none}
+.stat-num{
+  font-family:'Poppins',sans-serif;
+  font-size:2.6rem;font-weight:800;color:#fff;
+  line-height:1;margin-bottom:.4rem;
+}
+.stat-suffix{color:var(--teal);font-size:2rem}
+.stat-label{color:rgba(255,255,255,.6);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+
+/* ━━━━━━━━━━━━━━━━  DOCTORS  ━━━━━━━━━━━━━━━━ */
+.doctors-section{background:#fff}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.3rem}
+.doc-card{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),transform var(--transition);
+}
+.doc-card:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-4px)}
+.doc-photo{
+  height:200px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--blue-pale),#d0e7f9);
+  display:flex;align-items:center;justify-content:center;
+}
+.doc-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.doc-avatar{
+  width:80px;height:80px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:700;
+  color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.doc-dept-strip{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(0deg,rgba(11,45,85,.75) 0%,transparent 100%);
+  padding:.6rem .8rem .45rem;
+}
+.doc-dept-chip{
+  display:inline-block;background:var(--teal);color:#fff;
+  font-size:.65rem;font-weight:600;padding:.18rem .6rem;border-radius:20px;
+}
+.doc-body{padding:1rem}
+.doc-name{font-family:'Poppins',sans-serif;font-weight:700;color:var(--navy);font-size:.88rem;margin-bottom:.2rem}
+.doc-qual{color:var(--muted);font-size:.7rem;margin-bottom:.6rem;line-height:1.4}
+.doc-view{
+  display:block;text-align:center;padding:.5rem;
+  border-top:1px solid var(--border);
+  color:var(--blue);font-size:.75rem;font-weight:600;
+  transition:background var(--transition);
+}
+.doc-view:hover{background:var(--blue-pale)}
+
+/* ━━━━━━━━━━━━━━━━  TESTIMONIALS  ━━━━━━━━━━━━━━━━ */
+.test-section{background:var(--off-white)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.test-card{
+  background:#fff;border-radius:var(--radius);padding:1.8rem;
+  border:1px solid var(--border);box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),transform var(--transition);
+  position:relative;
+}
+.test-card:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-3px)}
+.test-quote-mark{
+  position:absolute;top:1.2rem;right:1.4rem;
+  font-family:'Poppins',sans-serif;font-size:4rem;font-weight:800;
+  color:var(--blue-light);line-height:.8;pointer-events:none;user-select:none;
+}
+.test-stars{color:#f59e0b;font-size:.88rem;letter-spacing:.05em;margin-bottom:.9rem}
+.test-body{color:var(--text);font-size:.83rem;line-height:1.78;margin-bottom:1.3rem;position:relative;z-index:1}
+.test-author{display:flex;align-items:center;gap:.8rem;border-top:1px solid var(--border);padding-top:1rem}
+.test-av{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:700;color:#fff;
+}
+.test-name{font-weight:700;font-size:.84rem;color:var(--navy)}
+.test-dept{font-size:.71rem;color:var(--muted)}
+
+/* ━━━━━━━━━━━━━━━━  HEALTH PACKAGES  ━━━━━━━━━━━━━━━━ */
+.packages-section{background:#fff}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.pkg-card{
+  border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),transform var(--transition);
+}
+.pkg-card:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-4px)}
+.pkg-head{padding:1.6rem 1.5rem 1.3rem}
+.pkg-badge{
+  display:inline-flex;align-items:center;gap:.3rem;
+  background:rgba(255,255,255,.2);color:#fff;
+  font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:20px;margin-bottom:.9rem;
+}
+.pkg-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;margin-bottom:.25rem}
+.pkg-tagline{font-size:.75rem;color:rgba(255,255,255,.75)}
+.pkg-body{padding:1.4rem 1.5rem;background:#fff}
+.pkg-list{margin-bottom:1.2rem}
+.pkg-list li{
+  padding:.38rem 0;font-size:.8rem;color:var(--text);
+  border-bottom:1px dashed #f0f4f8;
+  display:flex;align-items:center;gap:.55rem;
+}
+.pkg-list li::before{content:'✓';color:var(--green);font-weight:700;font-size:.78rem;flex-shrink:0}
+.pkg-price{
+  font-family:'Poppins',sans-serif;font-size:1.5rem;font-weight:800;color:var(--blue);
+  display:flex;align-items:baseline;gap:.4rem;margin-bottom:.9rem;
+}
+.pkg-price small{font-size:.75rem;color:var(--muted);font-weight:400}
+.pkg-book{
+  width:100%;padding:.8rem;border:none;border-radius:7px;
+  font-size:.85rem;font-weight:700;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:background var(--transition),transform var(--transition);
+}
+.pkg-book:hover{transform:translateY(-1px)}
+
+/* ━━━━━━━━━━━━━━━━  SERVICES  ━━━━━━━━━━━━━━━━ */
+.services-section{background:var(--off-white)}
+.svc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+.svc-tile{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),transform var(--transition);cursor:pointer;
+}
+.svc-tile:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-3px)}
+.svc-img{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+.svc-body{padding:.9rem .9rem 1rem}
+.svc-name{font-weight:700;font-size:.8rem;color:var(--navy);margin-bottom:.2rem;line-height:1.3}
+.svc-desc{font-size:.7rem;color:var(--muted);line-height:1.5}
+
+/* ━━━━━━━━━━━━━━━━  NEWS  ━━━━━━━━━━━━━━━━ */
+.news-section{background:#fff}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.news-card{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);box-shadow:var(--card-shadow);
+  transition:box-shadow var(--transition),transform var(--transition);
+}
+.news-card:hover{box-shadow:var(--card-shadow-hover);transform:translateY(-3px)}
+.news-img-wrap{height:165px;position:relative;overflow:hidden}
+.news-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.news-card:hover .news-img-wrap img{transform:scale(1.05)}
+.news-img-placeholder{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+.news-body{padding:1.2rem}
+.news-meta{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.news-tag{
+  background:var(--blue-light);color:var(--blue);
+  font-size:.62rem;font-weight:700;padding:.18rem .55rem;border-radius:3px;letter-spacing:.04em;text-transform:uppercase;
+}
+.news-date{font-size:.7rem;color:var(--muted)}
+.news-title{font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.4;margin-bottom:.4rem}
+.news-source{font-size:.71rem;color:var(--muted)}
+.news-link{
+  display:inline-flex;align-items:center;gap:.3rem;margin-top:.7rem;
+  color:var(--blue);font-size:.76rem;font-weight:600;
+}
+
+/* ━━━━━━━━━━━━━━━━  AWARDS  ━━━━━━━━━━━━━━━━ */
+.awards-section{
+  background:linear-gradient(100deg,var(--blue-pale) 0%,var(--teal-light) 100%);
+  padding:2.5rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.awards-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.awards-label{font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:700;color:var(--navy);white-space:nowrap}
+.awards-list{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.award-pill{
+  background:#fff;border:1px solid var(--border);border-radius:7px;
+  padding:.55rem 1.1rem;font-size:.73rem;font-weight:600;color:var(--navy);
+  display:flex;align-items:center;gap:.4rem;box-shadow:0 1px 4px rgba(0,0,0,.05);
+}
+
+/* ━━━━━━━━━━━━━━━━  LOCATION  ━━━━━━━━━━━━━━━━ */
+.location-section{background:var(--off-white)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.loc-items{display:flex;flex-direction:column;gap:0}
+.loc-row{
+  display:flex;align-items:flex-start;gap:.9rem;
+  padding:1rem 0;border-bottom:1px solid var(--border);
+}
+.loc-row:last-child{border-bottom:none}
+.loc-icon{
+  width:38px;height:38px;border-radius:8px;background:var(--blue-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;flex-shrink:0;margin-top:.1rem;
+}
+.loc-info strong{display:block;font-size:.84rem;font-weight:700;color:var(--navy);margin-bottom:.2rem}
+.loc-info span,.loc-info a{font-size:.8rem;color:var(--muted);line-height:1.65}
+.loc-info a{color:var(--blue)}
+.map-container{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--card-shadow-hover);height:390px}
+.map-container iframe{width:100%;height:100%;border:0;display:block}
+
+/* ━━━━━━━━━━━━━━━━  FOOTER  ━━━━━━━━━━━━━━━━ */
+footer{background:#071e33;color:rgba(255,255,255,.5);padding:3.5rem 2rem 0}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-brand p{font-size:.8rem;line-height:1.8;margin-top:.9rem;max-width:270px;color:rgba(255,255,255,.45)}
+.footer-brand .brand-addr{font-size:.72rem;margin-top:.3rem;color:rgba(255,255,255,.3)}
+.footer-col h4{color:#fff;font-size:.77rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.1rem}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{color:rgba(255,255,255,.42);font-size:.79rem;transition:color var(--transition)}
+.footer-col a:hover{color:var(--teal)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding:1.3rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.72rem}
+.footer-bottom a{color:var(--teal)}
+.devoted{color:var(--teal);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem}
+.devoted::before,.devoted::after{content:'';height:1px;width:20px;background:var(--teal);opacity:.5}
+.socials{display:flex;gap:.5rem;margin-top:1rem}
+.social-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.45);font-size:.75rem;
+  transition:background var(--transition),color var(--transition),border-color var(--transition);
+}
+.social-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ━━━━━━━━━━━━━━━━  STICKY BAR  ━━━━━━━━━━━━━━━━ */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:800;
+  background:#fff;border-top:2px solid var(--blue);
+  box-shadow:0 -4px 20px rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.55rem 2rem;gap:1rem;
+}
+.sbar-brand{font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:.5rem}
+.sbar-actions{display:flex;gap:.55rem;align-items:center}
+.sbar-btn{
+  padding:.48rem 1.1rem;border-radius:5px;
+  font-size:.77rem;font-weight:600;font-family:'Inter',sans-serif;
+  display:flex;align-items:center;gap:.3rem;
+  transition:background var(--transition),transform var(--transition);white-space:nowrap;
+  text-decoration:none;
+}
+.sbar-btn:hover{transform:translateY(-1px)}
+.s-pkg{background:var(--off-white);color:var(--blue);border:1.5px solid var(--blue)}
+.s-pkg:hover{background:var(--blue-light)}
+.s-appt{background:var(--blue);color:#fff}
+.s-appt:hover{background:var(--navy)}
+.s-call{background:var(--orange);color:#fff}
+.s-call:hover{background:var(--orange-dark)}
+.s-wa{
+  width:38px;height:38px;padding:0;justify-content:center;
+  background:#25d366;color:#fff;border-radius:50%;font-size:1.05rem;
+}
+.s-wa:hover{background:#1ebe5a}
+
+/* ━━━━━━━━━━━━━━━━  WA FLOAT  ━━━━━━━━━━━━━━━━ */
+.wa-fab{
+  position:fixed;right:1.5rem;bottom:5.5rem;z-index:700;
+  width:50px;height:50px;border-radius:50%;
+  background:#25d366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  animation:fab-float 3s ease-in-out infinite;
+}
+@keyframes fab-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wa-fab-tooltip{
+  position:absolute;right:58px;top:50%;transform:translateY(-50%);
+  background:#fff;color:var(--text);padding:.28rem .75rem;border-radius:20px;
+  font-size:.7rem;font-weight:600;white-space:nowrap;
+  box-shadow:var(--card-shadow);opacity:0;transition:opacity var(--transition);
+  pointer-events:none;
+}
+.wa-fab:hover .wa-fab-tooltip{opacity:1}
+
+/* ━━━━━━━━━━━━━━━━  MODAL  ━━━━━━━━━━━━━━━━ */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;
+  display:none;align-items:center;justify-content:center;padding:1rem;
+  backdrop-filter:blur(5px);
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius-lg);padding:2.2rem;
+  width:100%;max-width:510px;max-height:92vh;overflow-y:auto;
+  position:relative;box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+.modal-x{
+  position:absolute;top:1rem;right:1rem;
+  background:none;border:none;font-size:1.3rem;cursor:pointer;
+  color:var(--muted);width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;transition:background var(--transition);
+}
+.modal-x:hover{background:var(--off-white)}
+.modal-title{font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.modal-sub{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+.modal-sub a{color:var(--orange);font-weight:600}
+.form-group{margin-bottom:.9rem}
+.form-label{display:block;font-size:.76rem;font-weight:600;color:var(--text);margin-bottom:.28rem}
+.form-ctrl{
+  width:100%;padding:.68rem .95rem;
+  border:1.5px solid var(--border);border-radius:7px;
+  font-size:.85rem;font-family:'Inter',sans-serif;outline:none;
+  transition:border-color var(--transition);color:var(--text);background:#fff;
+}
+.form-ctrl:focus{border-color:var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-submit{
+  width:100%;padding:.88rem;background:var(--orange);color:#fff;
+  border:none;border-radius:7px;font-size:.9rem;font-weight:700;
+  cursor:pointer;font-family:'Inter',sans-serif;
+  transition:background var(--transition),transform var(--transition);margin-top:.4rem;
+}
+.form-submit:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.form-consent{text-align:center;font-size:.68rem;color:var(--muted);margin-top:.6rem;line-height:1.5}
+
+/* ━━━━━━━━━━━━━━━━  REVEAL  ━━━━━━━━━━━━━━━━ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ━━━━━━━━━━━━━━━━  RESPONSIVE  ━━━━━━━━━━━━━━━━ */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(4,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:800px){
+  .about-grid,.loc-grid{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .test-grid,.pkg-grid,.news-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  nav .nav-menu{display:none}
+  .about-floater{right:0}
+  .hero{height:440px}
+  .sticky-bar{padding:.45rem 1rem}
+  .sbar-brand{display:none}
+}
+@media(max-width:480px){
+  .quick-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ──────────────  UTILITY BAR  ────────────── -->
+<div class="util-bar">
+  <div class="util-left">
+    <span>✉ info@agrawalhospital.in</span>
+    <div class="util-dot"></div>
+    <a href="#">Pay Online</a>
+    <div class="util-dot"></div>
+    <a href="#">Lab Reports</a>
+    <div class="util-dot"></div>
+    <a href="#">Careers</a>
+    <div class="util-dot"></div>
+    <a href="#">Feedback</a>
+  </div>
+  <div class="util-right">
+    <a href="tel:+917712234567" class="emerg-pill">
+      <span>🚨</span> Emergency: +91 771-223-4567
+    </a>
+  </div>
+</div>
+
+<!-- ──────────────  NAVBAR  ────────────── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark"><span>A+</span></div>
+    <div class="logo-text">
+      <h1>Agrawal Hospital</h1>
+      <p>Superspeciality &amp; Trauma Centre · Raipur</p>
+    </div>
+  </a>
+
+  <ul class="nav-menu">
+    <li class="nav-item active"><a href="#">Home</a></li>
+    <li class="nav-item"><a href="#about">About Us</a></li>
+    <li class="nav-item has-drop">
+      <button>Specialities ▾</button>
+      <div class="mega-menu">
+        <div class="mega-col">
+          <h5>Critical Care</h5>
+          <a href="#">Emergency Care</a>
+          <a href="#">ICU / Critical Care</a>
+          <a href="#">Trauma Surgery</a>
+          <a href="#">Anaesthesiology</a>
+        </div>
+        <div class="mega-col">
+          <h5>Surgical</h5>
+          <a href="#">Orthopedics &amp; Joint Replacement</a>
+          <a href="#">Neurosurgery</a>
+          <a href="#">Urology &amp; Uro-Surgery</a>
+          <a href="#">General Surgery</a>
+          <a href="#">Plastic Surgery</a>
+        </div>
+        <div class="mega-col">
+          <h5>Medical</h5>
+          <a href="#">Neurology</a>
+          <a href="#">Cardiology</a>
+          <a href="#">Gastroenterology</a>
+          <a href="#">Nephrology</a>
+          <a href="#">Gynecology &amp; OB</a>
+          <a href="#">Pediatrics</a>
+          <a href="#">Oncology / Cancer</a>
+        </div>
+        <div class="mega-col">
+          <h5>Diagnostics</h5>
+          <a href="#">Radiology &amp; X-Ray</a>
+          <a href="#">Laboratory</a>
+          <a href="#">Pharmacy</a>
+          <a href="#">Physiotherapy</a>
+          <a href="#">Ambulance</a>
+        </div>
+      </div>
+    </li>
+    <li class="nav-item"><a href="#doctors">Find a Doctor</a></li>
+    <li class="nav-item"><a href="#packages">Health Packages</a></li>
+    <li class="nav-item"><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <a href="tel:+917712234567" class="btn-outline">📞 +91 771-223-4567</a>
+    <a href="#" onclick="openModal();return false" class="btn-primary">📅 Book Appointment</a>
+  </div>
+</nav>
+
+<!-- ──────────────  HERO  ────────────── -->
+<div class="hero" id="hero">
+  <div class="slides-track" id="track">
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1587351021759-3772687fe598?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">Superspeciality Hospital · Raipur, Chhattisgarh</div>
+        <h2>Advanced Care.<br/><em>Devoted to Life.</em></h2>
+        <p>Central India's trusted superspeciality and trauma centre — combining cutting-edge technology with compassionate, patient-first healing.</p>
+        <div class="slide-ctas">
+          <a href="#" onclick="openModal();return false" class="cta-main">📅 Book Appointment</a>
+          <a href="#about" class="cta-ghost">Learn About Us ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=1600&q=80')"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">Orthopedics &amp; Joint Replacement</div>
+        <h2>World-Class<br/><em>Surgical Expertise</em></h2>
+        <p>From complex trauma surgeries to joint replacements — our specialists ensure your fastest, safest path to recovery.</p>
+        <div class="slide-ctas">
+          <a href="#" onclick="openModal();return false" class="cta-main">📅 Book Appointment</a>
+          <a href="#specialities" class="cta-ghost">View Specialities →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=1600&q=80');background-position:center top"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">24×7 Emergency &amp; Trauma</div>
+        <h2>Always Here,<br/><em>When You Need Us</em></h2>
+        <p>Our round-the-clock emergency team and trauma unit is equipped and ready — 365 days a year, every hour of the day.</p>
+        <div class="slide-ctas">
+          <a href="tel:+917712234567" class="cta-main">🚨 Call Emergency</a>
+          <a href="#contact" class="cta-ghost">Find Us →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ECG Signature -->
+  <div class="ecg-bar">
+    <svg class="ecg-svg" viewBox="0 0 1200 50" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="0,30 50,30 60,30 70,10 80,45 90,5 100,45 110,30 160,30 210,30 220,30 230,10 240,45 250,5 260,45 270,30 320,30 370,30 380,30 390,10 400,45 410,5 420,45 430,30 480,30 530,30 540,30 550,10 560,45 570,5 580,45 590,30 640,30 690,30 700,30 710,10 720,45 730,5 740,45 750,30 800,30 850,30 860,30 870,10 880,45 890,5 900,45 910,30 960,30 1010,30 1020,30 1030,10 1040,45 1050,5 1060,45 1070,30 1120,30 1170,30 1180,30 1190,10 1200,30"
+        stroke="rgba(0,180,216,0.25)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Controls -->
+  <button class="hero-arrow prev" onclick="prevSlide()">←</button>
+  <button class="hero-arrow next" onclick="nextSlide()">→</button>
+  <div class="hero-controls" id="dots">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+    <div class="hero-dot" onclick="goSlide(2)"></div>
+  </div>
+</div>
+
+<!-- ──────────────  QUICK BAR  ────────────── -->
+<div class="quick-bar">
+  <div class="quick-grid">
+    <a href="#about" class="quick-item">
+      <div class="qi-icon" style="background:#e8f2ff">🏥</div>
+      <div class="qi-text"><strong>About Hospital</strong><span>Unit of Agrawal Institute of Medical Sciences</span></div>
+    </a>
+    <a href="#" class="quick-item">
+      <div class="qi-icon" style="background:#e8f7ff">👥</div>
+      <div class="qi-text"><strong>Patients &amp; Visitors</strong><span>Clean, safe &amp; welcoming environment</span></div>
+    </a>
+    <a href="#" class="quick-item">
+      <div class="qi-icon" style="background:#e8fff5">🧾</div>
+      <div class="qi-text"><strong>Online Lab Reports</strong><span>Download your test results instantly</span></div>
+    </a>
+    <a href="#contact" class="quick-item">
+      <div class="qi-icon" style="background:#fff4e8">📍</div>
+      <div class="qi-text"><strong>Find Us</strong><span>GE Road, Geeta Nagar, Raipur 492001</span></div>
+    </a>
+  </div>
+</div>
+
+<!-- ──────────────  ABOUT  ────────────── -->
+<section class="about-section section" id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-media reveal">
+        <div class="about-main-img">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80" alt="Agrawal Hospital, Raipur"/>
+        </div>
+        <div class="about-strip">🏅 Best Multispeciality · Raipur</div>
+        <div class="about-floater">
+          <div class="floater-num">4.4★</div>
+          <div class="floater-label">Patient Rating</div>
+        </div>
+      </div>
+
+      <div class="about-content reveal">
+        <div class="eyebrow">About Agrawal Hospital</div>
+        <h2 class="section-title">Raipur's Trusted Superspeciality &amp; Trauma Centre</h2>
+        <p class="about-body">Agrawal Hospital, a unit of Agrawal Institute of Medical Sciences, is one of Central India's leading multispeciality hospitals on GE Road, Raipur. Under the leadership of Dr. Siddharth Agrawal and Dr. Sajan Agrawal, the hospital blends state-of-the-art medical technology with a patient-first commitment to healing.</p>
+        <p class="about-body">Located opposite Maruti Business Park — just 1.2 km from Raipur Junction — our modern facility delivers 20+ specialities, advanced surgical theatres, a fully-equipped ICU &amp; trauma unit, and in-house diagnostics under one roof.</p>
+        <div class="about-checklist">
+          <div class="check-row"><span class="check-icon">✦</span><span class="check-text">Multi-storey facility with advanced surgical theatres and Level-III ICU</span></div>
+          <div class="check-row"><span class="check-icon">✦</span><span class="check-text">24×7 Emergency &amp; Trauma care with dedicated paramedic ambulance services</span></div>
+          <div class="check-row"><span class="check-icon">✦</span><span class="check-text">In-house diagnostics, pharmacy, laboratory &amp; digital radiology</span></div>
+          <div class="check-row"><span class="check-icon">✦</span><span class="check-text">Senior specialists across 20+ disciplines with NABH-compliant practices</span></div>
+        </div>
+        <a href="#" onclick="openModal();return false" class="about-cta">📅 Book a Consultation →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  CENTRES OF EXCELLENCE  ────────────── -->
+<section class="coe-section section" id="specialities">
+  <div class="container">
+    <div class="sec-header-flex reveal">
+      <div>
+        <div class="eyebrow">What We Treat</div>
+        <h2 class="section-title">20+ Specialities Under One Roof</h2>
+      </div>
+      <a href="#" class="btn-view-all">View All Specialities →</a>
+    </div>
+
+    <div class="coe-tabs reveal" id="coeTabs">
+      <button class="coe-tab active" data-panel="all">All</button>
+      <button class="coe-tab" data-panel="critical">Critical Care</button>
+      <button class="coe-tab" data-panel="surgical">Surgical</button>
+      <button class="coe-tab" data-panel="medical">Medical</button>
+      <button class="coe-tab" data-panel="support">Support Services</button>
+    </div>
+
+    <div class="coe-panel active" id="panel-all">
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#e8f2ff">🦴</div><div class="spec-name">Orthopedics &amp; Joint Replacement</div><div class="spec-desc">Sports medicine, joint replacement, trauma</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#f0e8ff">🧠</div><div class="spec-name">Neurology &amp; Neuro-Surgery</div><div class="spec-desc">Brain, spine &amp; nervous system disorders</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#ffe8e8">🚨</div><div class="spec-name">Critical Care &amp; Trauma</div><div class="spec-desc">24×7 emergency &amp; Level-III trauma centre</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#ffe8f0">🫀</div><div class="spec-name">Cardiology</div><div class="spec-desc">Heart disease &amp; cardiac interventions</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#e8fff5">🧬</div><div class="spec-name">Oncology / Cancer Care</div><div class="spec-desc">Comprehensive diagnosis &amp; treatment</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#fff8e8">🔬</div><div class="spec-name">Gastroenterology</div><div class="spec-desc">Digestive system &amp; liver disorders</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#e8f0ff">🫁</div><div class="spec-name">Nephrology</div><div class="spec-desc">Kidney disease &amp; dialysis services</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#e8fff8">🩺</div><div class="spec-name">Gynecology &amp; Maternity</div><div class="spec-desc">Women's health &amp; obstetrics care</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#fff0e8">👶</div><div class="spec-name">Pediatrics</div><div class="spec-desc">Child health &amp; neonatology</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#f0ffe8">💉</div><div class="spec-name">Urology &amp; Uro-Surgery</div><div class="spec-desc">Urinary system &amp; urological surgery</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#e8eeff">🏥</div><div class="spec-name">ICU &amp; Intensive Care</div><div class="spec-desc">High-dependency &amp; ventilator support</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card reveal"><div class="spec-icon-wrap" style="background:#fff8e0">💊</div><div class="spec-name">General Medicine</div><div class="spec-desc">Internal medicine &amp; outpatient care</div><div class="spec-arrow">Know More →</div></div>
+    </div>
+    <div class="coe-panel" id="panel-critical">
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#ffe8e8">🚨</div><div class="spec-name">Emergency Care</div><div class="spec-desc">24×7 trauma &amp; emergency response</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8eeff">🏥</div><div class="spec-name">ICU &amp; Critical Care</div><div class="spec-desc">Level-III ICU with ventilator support</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#fff4e8">🛡</div><div class="spec-name">Trauma Surgery</div><div class="spec-desc">Polytrauma &amp; injury management</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#f0ffe8">💉</div><div class="spec-name">Anaesthesiology</div><div class="spec-desc">Pain management &amp; anaesthesia care</div><div class="spec-arrow">Know More →</div></div>
+    </div>
+    <div class="coe-panel" id="panel-surgical">
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8f2ff">🦴</div><div class="spec-name">Orthopedics</div><div class="spec-desc">Joint replacement &amp; trauma surgery</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#f0e8ff">🧠</div><div class="spec-name">Neurosurgery</div><div class="spec-desc">Brain &amp; spinal surgery</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8fff0">💉</div><div class="spec-name">Urology &amp; Uro-Surgery</div><div class="spec-desc">Urological &amp; endoscopic surgery</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#fff8e8">🔬</div><div class="spec-name">General Surgery</div><div class="spec-desc">Laparoscopic &amp; open procedures</div><div class="spec-arrow">Know More →</div></div>
+    </div>
+    <div class="coe-panel" id="panel-medical">
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#f0e8ff">🧠</div><div class="spec-name">Neurology</div><div class="spec-desc">Neurological disorders &amp; stroke care</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#ffe8f0">🫀</div><div class="spec-name">Cardiology</div><div class="spec-desc">Heart disease &amp; cardiac care</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8f0ff">🫁</div><div class="spec-name">Nephrology</div><div class="spec-desc">Kidney care &amp; dialysis</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8fff5">🧬</div><div class="spec-name">Oncology</div><div class="spec-desc">Comprehensive cancer care</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#fff8e0">💊</div><div class="spec-name">General Medicine</div><div class="spec-desc">Internal medicine</div><div class="spec-arrow">Know More →</div></div>
+    </div>
+    <div class="coe-panel" id="panel-support">
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8f2ff">🩻</div><div class="spec-name">Radiology &amp; X-Ray</div><div class="spec-desc">MRI, CT, Ultrasound, X-Ray</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#e8fff0">🔬</div><div class="spec-name">Laboratory</div><div class="spec-desc">Full-spectrum in-house diagnostics</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#fff0e8">💊</div><div class="spec-name">Pharmacy</div><div class="spec-desc">24×7 in-house pharmacy</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#f0f8ff">🏃</div><div class="spec-name">Physiotherapy</div><div class="spec-desc">Rehabilitation &amp; recovery</div><div class="spec-arrow">Know More →</div></div>
+      <div class="spec-card"><div class="spec-icon-wrap" style="background:#ffe8e8">🚑</div><div class="spec-name">Ambulance</div><div class="spec-desc">24×7 emergency ambulance</div><div class="spec-arrow">Know More →</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  STATS  ────────────── -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <div class="stat-num"><span class="counter" data-to="15">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num"><span class="counter" data-to="50000" data-format="k">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Patients Treated</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num"><span class="counter" data-to="20">0</span><span class="stat-suffix">+</span></div>
+      <div class="stat-label">Specialities</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num"><span class="counter" data-to="44" data-decimal>0</span><span class="stat-suffix">★</span></div>
+      <div class="stat-label">Patient Rating / 5</div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────  DOCTORS  ────────────── -->
+<section class="doctors-section section" id="doctors">
+  <div class="container">
+    <div class="sec-header-flex reveal">
+      <div>
+        <div class="eyebrow">Our Specialists</div>
+        <h2 class="section-title">Meet Our Expert Doctors</h2>
+      </div>
+      <a href="#" class="btn-view-all">View All Doctors →</a>
+    </div>
+    <div class="doc-grid">
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=300&fit=crop&q=80" alt="Dr. Siddharth Agrawal"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">Orthopedics &amp; Trauma</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Siddharth Agrawal</div>
+          <div class="doc-qual">MS Orthopaedics · Director</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=300&h=300&fit=crop&q=80" alt="Dr. Sajan Agrawal"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">General Surgery</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Dr. Sajan Agrawal</div>
+          <div class="doc-qual">MS General Surgery · Director</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&h=300&fit=crop&q=80" alt="Senior Neurosurgeon"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">Neuro-Surgery</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Sr. Neurosurgeon</div>
+          <div class="doc-qual">MCh Neurosurgery, DM Neurology</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=300&fit=crop&q=80" alt="Senior Gynaecologist"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">Gynecology &amp; OB</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Sr. Gynaecologist</div>
+          <div class="doc-qual">MD Obstetrics &amp; Gynaecology</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=300&h=300&fit=crop&q=80" alt="Senior Paediatrician"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">Pediatrics</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Sr. Paediatrician</div>
+          <div class="doc-qual">MD Pediatrics, DCH</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+      <div class="doc-card reveal">
+        <div class="doc-photo">
+          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=300&h=300&fit=crop&q=80" alt="Critical Care Specialist"/>
+          <div class="doc-dept-strip"><span class="doc-dept-chip">ICU &amp; Critical Care</span></div>
+        </div>
+        <div class="doc-body">
+          <div class="doc-name">Critical Care Specialist</div>
+          <div class="doc-qual">MD, IDCCM Critical Care</div>
+        </div>
+        <a href="#" class="doc-view">View Profile →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  TESTIMONIALS  ────────────── -->
+<section class="test-section section" id="testimonials">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+      <div class="eyebrow" style="justify-content:center">Patient Experiences</div>
+      <h2 class="section-title">What Our Patients Say</h2>
+      <p class="section-sub" style="margin:0 auto">Hear inspiring stories of patients who chose Agrawal Hospital for their treatment journey.</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-quote-mark">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-body">The doctors here are so dedicated towards their work. The care and concern they show makes a homely environment. This helps in speedy recovery — I feel so happy to see such a devoted team.</p>
+        <div class="test-author">
+          <div class="test-av" style="background:linear-gradient(135deg,var(--blue),var(--navy))">DC</div>
+          <div>
+            <div class="test-name">Dinesh Chhatri</div>
+            <div class="test-dept">Raipur · Orthopedics Patient</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote-mark">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-body">Well-maintained, clean, and modern infrastructure. The staff is polite and helpful throughout. I travelled from Bhilai specifically for joint replacement surgery — the best decision I made.</p>
+        <div class="test-author">
+          <div class="test-av" style="background:linear-gradient(135deg,#00b4d8,#0077a8)">RK</div>
+          <div>
+            <div class="test-name">Rajesh Kumar</div>
+            <div class="test-dept">Bhilai · Joint Replacement</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote-mark">"</div>
+        <div class="test-stars">★★★★☆</div>
+        <p class="test-body">My mother was admitted after a road accident. The trauma team acted swiftly and with complete professionalism. She made a full recovery. Forever grateful to the entire Agrawal Hospital team.</p>
+        <div class="test-author">
+          <div class="test-av" style="background:linear-gradient(135deg,#10b981,#047857)">PV</div>
+          <div>
+            <div class="test-name">Priya Verma</div>
+            <div class="test-dept">Raipur · Trauma Care</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="#" class="btn-view-all">View All Testimonials →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  HEALTH PACKAGES  ────────────── -->
+<section class="packages-section section" id="packages">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+      <div class="eyebrow" style="justify-content:center">Health Check</div>
+      <h2 class="section-title">Preventive Health Packages</h2>
+      <p class="section-sub" style="margin:0 auto">Regular check-ups protect you from upcoming life-threatening illness. Book a preventive health package today.</p>
+    </div>
+    <div class="pkg-grid">
+
+      <div class="pkg-card reveal">
+        <div class="pkg-head" style="background:linear-gradient(135deg,#085d8f,#1560a8)">
+          <div class="pkg-badge">Basic</div>
+          <div class="pkg-name">Basic Wellness Package</div>
+          <div class="pkg-tagline">Essential health screening for all ages</div>
+        </div>
+        <div class="pkg-body">
+          <ul class="pkg-list">
+            <li>Complete Blood Count (CBC)</li>
+            <li>Blood Sugar (Fasting &amp; PP)</li>
+            <li>Lipid Profile</li>
+            <li>Urine Routine</li>
+            <li>Chest X-Ray</li>
+            <li>Doctor Consultation</li>
+          </ul>
+          <div class="pkg-price">₹999 <small>/ person</small></div>
+          <button class="pkg-book" onclick="openModal()" style="background:var(--blue);color:#fff">Book Now</button>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal" style="transform:translateY(-10px)">
+        <div class="pkg-head" style="background:linear-gradient(135deg,var(--orange-dark),var(--orange))">
+          <div class="pkg-badge">⭐ Most Popular</div>
+          <div class="pkg-name">Comprehensive Package</div>
+          <div class="pkg-tagline">Full body check-up for complete peace of mind</div>
+        </div>
+        <div class="pkg-body">
+          <ul class="pkg-list">
+            <li>Complete Blood Count + ESR</li>
+            <li>Thyroid Profile (T3, T4, TSH)</li>
+            <li>Liver Function Test</li>
+            <li>Kidney Function Test</li>
+            <li>ECG + Chest X-Ray</li>
+            <li>Ultrasound Abdomen</li>
+            <li>Senior Doctor Consultation</li>
+          </ul>
+          <div class="pkg-price">₹2,499 <small>/ person</small></div>
+          <button class="pkg-book" onclick="openModal()" style="background:var(--orange);color:#fff">Book Now</button>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-head" style="background:linear-gradient(135deg,#5b21b6,#7c3aed)">
+          <div class="pkg-badge">Senior</div>
+          <div class="pkg-name">Senior Citizen Package</div>
+          <div class="pkg-tagline">Specially designed for the 50+ age group</div>
+        </div>
+        <div class="pkg-body">
+          <ul class="pkg-list">
+            <li>Cardiac Risk Assessment</li>
+            <li>Bone Density Screening</li>
+            <li>Prostate / Gynaec Profile</li>
+            <li>Diabetes Screening (HbA1c)</li>
+            <li>Eye &amp; Ear Check-up</li>
+            <li>Diet &amp; Nutrition Counselling</li>
+          </ul>
+          <div class="pkg-price">₹3,499 <small>/ person</small></div>
+          <button class="pkg-book" onclick="openModal()" style="background:#7c3aed;color:#fff">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  SERVICES  ────────────── -->
+<section class="services-section section" id="services">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+      <div class="eyebrow" style="justify-content:center">Infrastructure</div>
+      <h2 class="section-title">Services &amp; Facilities</h2>
+      <p class="section-sub" style="margin:0 auto">We bring you the latest technology with the highest standards of patient care.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🚑</div><div class="svc-body"><div class="svc-name">Ambulance Services</div><div class="svc-desc">24×7 emergency ambulance dispatch</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#fce4ec,#f48fb1)">🏥</div><div class="svc-body"><div class="svc-name">ICU &amp; Critical Care</div><div class="svc-desc">Ventilator &amp; intensive monitoring</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">🔬</div><div class="svc-body"><div class="svc-name">Laboratory Services</div><div class="svc-desc">Full-spectrum in-house diagnostics</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#fff3e0,#ffcc80)">🩻</div><div class="svc-body"><div class="svc-name">Radiology &amp; X-Ray</div><div class="svc-desc">X-ray, ultrasound, MRI, CT scan</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#f3e5f5,#ce93d8)">💊</div><div class="svc-body"><div class="svc-name">24×7 Pharmacy</div><div class="svc-desc">In-house round-the-clock dispensary</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#e0f7fa,#80deea)">🏃</div><div class="svc-body"><div class="svc-name">Physiotherapy</div><div class="svc-desc">Rehabilitation &amp; recovery</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🩸</div><div class="svc-body"><div class="svc-name">Blood Bank</div><div class="svc-desc">24×7 blood transfusion services</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#fff8e1,#ffe082)">🤝</div><div class="svc-body"><div class="svc-name">TPA &amp; Insurance</div><div class="svc-desc">Cashless treatment available</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">🌿</div><div class="svc-body"><div class="svc-name">Palliative Care</div><div class="svc-desc">Compassionate end-of-life care</div></div></div>
+      <div class="svc-tile reveal"><div class="svc-img" style="background:linear-gradient(135deg,#e3f2fd,#90caf9)">🦠</div><div class="svc-body"><div class="svc-name">Infection Management</div><div class="svc-desc">Testing, treatment &amp; monitoring</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  NEWS  ────────────── -->
+<section class="news-section section">
+  <div class="container">
+    <div class="sec-header-flex reveal">
+      <div>
+        <div class="eyebrow">News &amp; Media</div>
+        <h2 class="section-title">Latest Updates</h2>
+      </div>
+      <a href="#" class="btn-view-all">View All →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&q=80" alt="News"/>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span class="news-tag">Press Release</span><span class="news-date">June 2025</span></div>
+          <div class="news-title">Advanced Joint Replacement Surgery Programme Launched at Agrawal Hospital</div>
+          <div class="news-source">Raipur · Chhattisgarh</div>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="News"/>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span class="news-tag">Outreach</span><span class="news-date">May 2025</span></div>
+          <div class="news-title">Free Health Camp — 500+ Citizens Screened Across Raipur</div>
+          <div class="news-source">Community Outreach · Raipur</div>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-img-wrap">
+          <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80" alt="News"/>
+        </div>
+        <div class="news-body">
+          <div class="news-meta"><span class="news-tag">Facility Update</span><span class="news-date">April 2025</span></div>
+          <div class="news-title">New Neuro-ICU Wing Inaugurated with State-of-the-Art Monitoring</div>
+          <div class="news-source">Facility Update · Raipur</div>
+          <a href="#" class="news-link">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  AWARDS  ────────────── -->
+<div class="awards-section">
+  <div class="awards-inner">
+    <div class="awards-label">Awards &amp; Accreditations</div>
+    <div class="awards-list">
+      <div class="award-pill">🏅 Best Multispeciality Hospital · CG</div>
+      <div class="award-pill">⭐ 4.4/5 Patient Rating</div>
+      <div class="award-pill">🩺 NABH Compliant Practices</div>
+      <div class="award-pill">🚑 24×7 Trauma Centre</div>
+      <div class="award-pill">🎓 Unit of AIMS Raipur</div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────  LOCATION  ────────────── -->
+<section class="location-section section" id="contact">
+  <div class="container">
+    <div class="loc-grid">
+
+      <div class="reveal">
+        <div class="eyebrow">Find Us</div>
+        <h2 class="section-title">Agrawal Hospital, Raipur</h2>
+        <div class="loc-items">
+          <div class="loc-row">
+            <div class="loc-icon">📍</div>
+            <div class="loc-info">
+              <strong>Address</strong>
+              <span>Infront of Maruti Business Park, GE Road, Geeta Nagar, Samta Colony, Raipur, Chhattisgarh 492001</span>
+            </div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-icon">📞</div>
+            <div class="loc-info">
+              <strong>Phone &amp; Emergency</strong>
+              <span><a href="tel:+917712234567">+91 771-223-4567</a> &nbsp;·&nbsp; Emergency: 24×7</span>
+            </div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-icon">🕐</div>
+            <div class="loc-info">
+              <strong>OPD Hours</strong>
+              <span>Monday – Saturday: 9:00 AM – 7:00 PM<br/>Emergency &amp; Trauma: Open 24 Hours, 365 Days</span>
+            </div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-icon">🚉</div>
+            <div class="loc-info">
+              <strong>Nearest Landmark</strong>
+              <span>Opposite Rajkumar College Complex · 1.2 km from Raipur Junction Railway Station</span>
+            </div>
+          </div>
+          <div class="loc-row">
+            <div class="loc-icon">✉️</div>
+            <div class="loc-info">
+              <strong>Email</strong>
+              <span>info@agrawalhospital.in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.9!2d81.6303!3d21.2497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddfd!2sAgrawal%20Hospital%20Raipur!5e0!3m2!1sen!2sin!4v1699000000000" allowfullscreen="" loading="lazy" title="Agrawal Hospital Location"></iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────  FOOTER  ────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:.8rem">
+        <div style="background:var(--blue);color:#fff;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:Poppins,sans-serif;font-size:1rem;font-weight:800;flex-shrink:0">A+</div>
+        <div>
+          <div style="color:#fff;font-family:Poppins,sans-serif;font-size:.98rem;font-weight:700">Agrawal Hospital</div>
+          <div style="font-size:.58rem;color:var(--teal);letter-spacing:.09em;text-transform:uppercase">Superspeciality &amp; Trauma Centre</div>
+        </div>
+      </div>
+      <p>Unit of Agrawal Institute of Medical Sciences. Blending state-of-the-art medical technology with a dedication to patient welfare &amp; healing since 2010.</p>
+      <p class="brand-addr">GE Road, Geeta Nagar, Raipur, CG 492001</p>
+      <div class="socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">▶</a>
+        <a href="#" class="social-btn">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Know Us</h4>
+      <ul>
+        <li><a href="#">About Hospital</a></li>
+        <li><a href="#">Our Doctors</a></li>
+        <li><a href="#">Specialities</a></li>
+        <li><a href="#">News &amp; Media</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blogs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Actions</h4>
+      <ul>
+        <li><a href="#" onclick="openModal()">Book Appointment</a></li>
+        <li><a href="#">Pay Online</a></li>
+        <li><a href="#">Lab Reports</a></li>
+        <li><a href="#">Video Consultation</a></li>
+        <li><a href="#">Health Packages</a></li>
+        <li><a href="#">Feedback</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Specialities</h4>
+      <ul>
+        <li><a href="#">Orthopedics</a></li>
+        <li><a href="#">Neurology</a></li>
+        <li><a href="#">Cardiology</a></li>
+        <li><a href="#">Gynecology</a></li>
+        <li><a href="#">Pediatrics</a></li>
+        <li><a href="#">ICU &amp; Trauma</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright © 2025 Agrawal Hospital, Raipur. All Rights Reserved.</span>
+    <span class="devoted">Devoted to Life</span>
+    <span><a href="#">Privacy Policy</a> · <a href="#">Feedback</a></span>
+  </div>
+</footer>
+
+<!-- ──────────────  STICKY BAR  ────────────── -->
+<div class="sticky-bar">
+  <div class="sbar-brand">🏥 Agrawal Hospital, Raipur</div>
+  <div class="sbar-actions">
+    <a href="#packages" class="sbar-btn s-pkg">💊 Health Packages</a>
+    <a href="#" onclick="openModal();return false" class="sbar-btn s-appt">📅 Book Appointment</a>
+    <a href="tel:+917712234567" class="sbar-btn s-call">📞 +91 771-223-4567</a>
+    <a href="https://wa.me/917712234567" class="sbar-btn s-wa" target="_blank" rel="noopener">💬</a>
+  </div>
+</div>
+
+<!-- ──────────────  WA FAB  ────────────── -->
+<a href="https://wa.me/917712234567?text=Hi, I'd like to book an appointment at Agrawal Hospital" target="_blank" rel="noopener" class="wa-fab">
+  💬<span class="wa-fab-tooltip">Chat on WhatsApp</span>
+</a>
+
+<!-- ──────────────  MODAL  ────────────── -->
+<div class="modal-bg" id="apptModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-title">Book an Appointment</div>
+    <p class="modal-sub">Our team will confirm within 2 hours. For emergencies call <a href="tel:+917712234567">+91 771-223-4567</a></p>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">First Name</label><input class="form-ctrl" type="text" placeholder="Rahul"/></div>
+      <div class="form-group"><label class="form-label">Last Name</label><input class="form-ctrl" type="text" placeholder="Sharma"/></div>
+    </div>
+    <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-ctrl" type="tel" placeholder="+91 98765 43210"/></div>
+    <div class="form-group">
+      <label class="form-label">Department</label>
+      <select class="form-ctrl">
+        <option>-- Select Department --</option>
+        <option>Orthopedics &amp; Joint Replacement</option>
+        <option>Neurology &amp; Neuro-Surgery</option>
+        <option>Critical Care &amp; Trauma</option>
+        <option>Cardiology</option>
+        <option>Gastroenterology</option>
+        <option>Gynecology &amp; Maternity</option>
+        <option>Pediatrics</option>
+        <option>Nephrology</option>
+        <option>Urology</option>
+        <option>Oncology / Cancer Care</option>
+        <option>ICU &amp; Intensive Care</option>
+        <option>General Medicine</option>
+        <option>Physiotherapy</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Preferred Date</label><input class="form-ctrl" type="date"/></div>
+      <div class="form-group">
+        <label class="form-label">Time Slot</label>
+        <select class="form-ctrl">
+          <option>Morning (9 AM – 12 PM)</option>
+          <option>Afternoon (12 PM – 4 PM)</option>
+          <option>Evening (4 PM – 7 PM)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Message (optional)</label><input class="form-ctrl" type="text" placeholder="Brief description of your concern"/></div>
+    <button class="form-submit" onclick="submitAppt()">✓ Confirm Appointment</button>
+    <p class="form-consent">By submitting, you consent to receive calls &amp; WhatsApp updates from Agrawal Hospital.</p>
+  </div>
+</div>
+
+<!-- ──────────────  SCRIPTS  ────────────── -->
+<script>
+/* ── HERO SLIDER ── */
+let cur = 0, total = 3, timer;
+const track = document.getElementById('track');
+const slides = track.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.hero-dot');
+
+function goSlide(n){
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + total) % total;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  track.style.transform = `translateX(-${cur * 100}%)`;
+}
+function nextSlide(){goSlide(cur + 1); resetTimer();}
+function prevSlide(){goSlide(cur - 1); resetTimer();}
+function resetTimer(){clearInterval(timer); timer = setInterval(()=>goSlide(cur+1), 5500);}
+resetTimer();
+
+/* ── TABS ── */
+document.querySelectorAll('.coe-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.coe-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.coe-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const siblings = Array.from(e.target.parentElement?.querySelectorAll('.reveal') || []);
+      const idx = siblings.indexOf(e.target);
+      setTimeout(() => e.target.classList.add('in'), Math.min(idx * 60, 300));
+    }
+  });
+}, {threshold: 0.08});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ── COUNTERS ── */
+function runCounter(el){
+  const to = parseFloat(el.dataset.to);
+  const isK = el.dataset.format === 'k';
+  const isDec = 'decimal' in el.dataset;
+  const dur = 1800, fps = 60, step = to / (dur / (1000/fps));
+  let v = 0;
+  const t = setInterval(()=>{
+    v = Math.min(v + step, to);
+    if(isDec) el.textContent = (v/10).toFixed(1);
+    else if(isK) el.textContent = (v >= 1000 ? Math.floor(v/1000) + 'K' : Math.floor(v));
+    else el.textContent = Math.floor(v);
+    if(v >= to) clearInterval(t);
+  }, 1000/fps);
+}
+const statsObs = new IntersectionObserver(entries => {
+  if(entries[0].isIntersecting){
+    document.querySelectorAll('.counter').forEach(runCounter);
+    statsObs.disconnect();
+  }
+},{threshold:0.4});
+const statsEl = document.querySelector('.stats-section');
+if(statsEl) statsObs.observe(statsEl);
+
+/* ── MODAL ── */
+function openModal(){
+  document.getElementById('apptModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(){
+  document.getElementById('apptModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function submitAppt(){
+  closeModal();
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;top:1.4rem;right:1.4rem;z-index:99999;background:#10b981;color:#fff;padding:.85rem 1.5rem;border-radius:8px;font-weight:600;font-size:.87rem;box-shadow:0 8px 24px rgba(0,0,0,.15);font-family:Poppins,sans-serif;display:flex;align-items:center;gap:.5rem';
+  t.innerHTML = '✓ Appointment Received! We\'ll call you shortly.';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 4500);
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
